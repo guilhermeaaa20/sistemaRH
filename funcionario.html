@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funcionário - Sistema RH</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="back-link">
+                <a href="index.html">← Voltar</a>
+            </div>
+            <div class="header-title">
+                <h1>Sistema RH - Funcionário</h1>
+            </div>
+            <div class="spacer"></div>
+        </div>
+    </header>
+
+    <main>
+        <div class="funcionario-container">
+            <div class="menu-abas">
+                <button class="aba-btn ativa" data-aba="consulta">
+                    👀 Consultar Dados
+                </button>
+                <button class="aba-btn" data-aba="atualizacao">
+                    ✏️ Atualizar Dados
+                </button>
+                <button class="aba-btn" data-aba="holerite">
+                    📄 Consultar Holerite
+                </button>
+            </div>
+
+            <!-- ABA: CONSULTAR DADOS -->
+            <div id="consulta" class="aba-conteudo ativa">
+                <div class="consulta-container">
+                    <h2>Meus Dados</h2>
+                    
+                    <div class="select-funcionario">
+                        <label for="funcionarioConsulta">Selecione seu nome:</label>
+                        <select id="funcionarioConsulta" required>
+                            <option value="">-- Escolha sua opção --</option>
+                        </select>
+                    </div>
+
+                    <div id="dadosConsulta" class="dados-card" style="display: none;">
+                        <div class="dados-row">
+                            <div class="dado-item">
+                                <label>Código:</label>
+                                <span id="consultaCodigo"></span>
+                            </div>
+                            <div class="dado-item">
+                                <label>Nome:</label>
+                                <span id="consultaNome"></span>
+                            </div>
+                        </div>
+
+                        <div class="dados-row">
+                            <div class="dado-item">
+                                <label>Data de Nascimento:</label>
+                                <span id="consultaNascimento"></span>
+                            </div>
+                            <div class="dado-item">
+                                <label>Telefone:</label>
+                                <span id="consultaTelefone"></span>
+                            </div>
+                        </div>
+
+                        <div class="dados-row">
+                            <div class="dado-item">
+                                <label>Endereço:</label>
+                                <span id="consultaEndereco"></span>
+                            </div>
+                            <div class="dado-item">
+                                <label>Cargo:</label>
+                                <span id="consultaCargo"></span>
+                            </div>
+                        </div>
+
+                        <div class="dados-row">
+                            <div class="dado-item">
+                                <label>Salário:</label>
+                                <span id="consultaSalario"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA: ATUALIZAR DADOS -->
+            <div id="atualizacao" class="aba-conteudo">
+                <div class="form-container">
+                    <h2>Atualizar Meus Dados</h2>
+                    
+                    <div class="select-funcionario">
+                        <label for="funcionarioAtualizacao">Selecione seu nome:</label>
+                        <select id="funcionarioAtualizacao" required>
+                            <option value="">-- Escolha sua opção --</option>
+                        </select>
+                    </div>
+
+                    <form id="formAtualizacao" class="form-atualizacao" style="display: none;">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="atualizaCodigo">Código:</label>
+                                <input type="text" id="atualizaCodigo" disabled>
+                            </div>
+                            <div class="form-group">
+                                <label for="atualizaNome">Nome:</label>
+                                <input type="text" id="atualizaNome" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="atualizaNascimento">Data de Nascimento:</label>
+                                <input type="date" id="atualizaNascimento" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="atualizaTelefone">Telefone:</label>
+                                <input type="tel" id="atualizaTelefone" placeholder="(XX) XXXXX-XXXX" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="atualizaEndereco">Endereço:</label>
+                                <input type="text" id="atualizaEndereco" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="atualizaCargo">Cargo:</label>
+                                <input type="text" id="atualizaCargo" disabled>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="atualizaSalario">Salário:</label>
+                                <input type="number" id="atualizaSalario" step="0.01" disabled>
+                            </div>
+                        </div>
+
+                        <div class="form-buttons">
+                            <button type="submit" class="btn-submit">Salvar Alterações</button>
+                            <button type="reset" class="btn-cancelar">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ABA: CONSULTAR HOLERITE -->
+            <div id="holerite" class="aba-conteudo">
+                <div class="holerite-consulta-container">
+                    <h2>Consultar Holerite</h2>
+                    
+                    <div class="select-funcionario">
+                        <label for="funcionarioHolerite">Selecione seu nome:</label>
+                        <select id="funcionarioHolerite" required>
+                            <option value="">-- Escolha sua opção --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row" style="margin-top: 20px; margin-bottom: 20px;">
+                        <div class="form-group">
+                            <label for="mesConsultaHolerite">Mês:</label>
+                            <input type="month" id="mesConsultaHolerite" required>
+                        </div>
+                        <button type="button" class="btn-submit" onclick="consultarHolerite()" style="width: auto; padding: 10px 30px; align-self: flex-end;">
+                            Consultar
+                        </button>
+                    </div>
+
+                    <div id="holeriteConsultaPreview" class="holerite-preview" style="display: none;">
+                        <div class="holerite-documento">
+                            <h3>HOLERITE DE PAGAMENTO</h3>
+                            <hr>
+                            <div class="holerite-info">
+                                <div class="info-row">
+                                    <span><strong>Funcionário:</strong> <span id="holeriteConsultaNome"></span></span>
+                                    <span><strong>Código:</strong> <span id="holeriteConsultaCodigo"></span></span>
+                                </div>
+                                <div class="info-row">
+                                    <span><strong>Cargo:</strong> <span id="holeriteConsultaCargo"></span></span>
+                                    <span><strong>Período:</strong> <span id="holeriteConsultaPeriodo"></span></span>
+                                </div>
+                                <div class="info-row">
+                                    <span><strong>Telefone:</strong> <span id="holeriteConsultaTelefone"></span></span>
+                                    <span><strong>Endereço:</strong> <span id="holeriteConsultaEndereco"></span></span>
+                                </div>
+                            </div>
+
+                            <hr>
+                            <h4>PROVENTOS</h4>
+                            <div class="holerite-valores">
+                                <div class="valor-row">
+                                    <span>Salário Base</span>
+                                    <span id="holeriteConsultaSalario">R$ 0,00</span>
+                                </div>
+                            </div>
+
+                            <h4>DESCONTOS</h4>
+                            <div class="holerite-valores">
+                                <div class="valor-row">
+                                    <span>INSS (8%)</span>
+                                    <span id="holeriteConsultaInss">R$ 0,00</span>
+                                </div>
+                                <div class="valor-row">
+                                    <span>IRRF (7.5%)</span>
+                                    <span id="holeriteConsultaIrrf">R$ 0,00</span>
+                                </div>
+                            </div>
+
+                            <hr>
+                            <div class="holerite-total">
+                                <div class="valor-row">
+                                    <span><strong>TOTAL LÍQUIDO</strong></span>
+                                    <span id="holeriteConsultaLiquido"><strong>R$ 0,00</strong></span>
+                                </div>
+                            </div>
+
+                            <button type="button" class="btn-print" onclick="imprimirHoleriteFuncionario()">
+                                🖨️ Imprimir Holerite
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="assets/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerência - Sistema RH</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="back-link">
+                <a href="index.html">← Voltar</a>
+            </div>
+            <div class="header-title">
+                <h1>Sistema RH - Gerência</h1>
+            </div>
+            <div class="spacer"></div>
+        </div>
+    </header>
+
+    <main>
+        <div class="gerencia-container">
+            <div class="menu-abas">
+                <button class="aba-btn ativa" data-aba="cadastro">
+                    📝 Cadastrar Funcionário
+                </button>
+                <button class="aba-btn" data-aba="funcionarios">
+                    👥 Funcionários Cadastrados
+                </button>
+                <button class="aba-btn" data-aba="holerite">
+                    📄 Gerar Holerite
+                </button>
+            </div>
+
+            <!-- ABA: CADASTRO -->
+            <div id="cadastro" class="aba-conteudo ativa">
+                <div class="form-container">
+                    <h2>Cadastrar Novo Funcionário</h2>
+                    <form id="formCadastro" class="form-cadastro">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="codigo">Código:</label>
+                                <input type="number" id="codigo" placeholder="Ex: 001" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="nome">Nome:</label>
+                                <input type="text" id="nome" placeholder="Nome completo" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nascimento">Data de Nascimento:</label>
+                                <input type="date" id="nascimento" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="telefone">Telefone:</label>
+                                <input type="tel" id="telefone" placeholder="(XX) XXXXX-XXXX" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="endereco">Endereço:</label>
+                                <input type="text" id="endereco" placeholder="Rua, número, bairro" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="cargo">Cargo:</label>
+                                <input type="text" id="cargo" placeholder="Ex: Desenvolvedor, Gerente" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="salario">Salário (R$):</label>
+                                <input type="number" id="salario" placeholder="0.00" step="0.01" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-submit">Cadastrar Funcionário</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ABA: FUNCIONÁRIOS CADASTRADOS -->
+            <div id="funcionarios" class="aba-conteudo">
+                <div class="table-container">
+                    <h2>Funcionários Cadastrados</h2>
+                    <table id="tabelaFuncionarios" class="tabela">
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Nome</th>
+                                <th>Data Nasc.</th>
+                                <th>Telefone</th>
+                                <th>Endereço</th>
+                                <th>Cargo</th>
+                                <th>Salário</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="corpoTabela">
+                            <tr>
+                                <td colspan="8" style="text-align: center; color: #999;">
+                                    Nenhum funcionário cadastrado
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ABA: GERAR HOLERITE -->
+            <div id="holerite" class="aba-conteudo">
+                <div class="holerite-container">
+                    <h2>Gerar Holerite</h2>
+                    <div class="holerite-form">
+                        <div class="form-group">
+                            <label for="funcionarioSelect">Selecione o Funcionário:</label>
+                            <select id="funcionarioSelect" required>
+                                <option value="">-- Escolha um funcionário --</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="mesHolerite">Mês:</label>
+                                <input type="month" id="mesHolerite" required>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-submit" onclick="gerarHolerite()">
+                            Gerar Holerite
+                        </button>
+                    </div>
+
+                    <div id="holeritePreview" class="holerite-preview" style="display: none;">
+                        <div class="holerite-documento">
+                            <h3>HOLERITE DE PAGAMENTO</h3>
+                            <hr>
+                            <div class="holerite-info">
+                                <div class="info-row">
+                                    <span><strong>Funcionário:</strong> <span id="holeriteNome"></span></span>
+                                    <span><strong>Código:</strong> <span id="holerioCodigo"></span></span>
+                                </div>
+                                <div class="info-row">
+                                    <span><strong>Cargo:</strong> <span id="holerieCargo"></span></span>
+                                    <span><strong>Período:</strong> <span id="holeriePeriodo"></span></span>
+                                </div>
+                                <div class="info-row">
+                                    <span><strong>Telefone:</strong> <span id="holerieTelefone"></span></span>
+                                    <span><strong>Endereço:</strong> <span id="holerieEndereco"></span></span>
+                                </div>
+                            </div>
+
+                            <hr>
+                            <h4>PROVENTOS</h4>
+                            <div class="holerite-valores">
+                                <div class="valor-row">
+                                    <span>Salário Base</span>
+                                    <span id="salarioBase">R$ 0,00</span>
+                                </div>
+                            </div>
+
+                            <h4>DESCONTOS</h4>
+                            <div class="holerite-valores">
+                                <div class="valor-row">
+                                    <span>INSS (8%)</span>
+                                    <span id="descInss">R$ 0,00</span>
+                                </div>
+                                <div class="valor-row">
+                                    <span>IRRF (7.5%)</span>
+                                    <span id="descIrrf">R$ 0,00</span>
+                                </div>
+                            </div>
+
+                            <hr>
+                            <div class="holerite-total">
+                                <div class="valor-row">
+                                    <span><strong>TOTAL LÍQUIDO</strong></span>
+                                    <span id="totalLiquido"><strong>R$ 0,00</strong></span>
+                                </div>
+                            </div>
+
+                            <button type="button" class="btn-print" onclick="imprimirHolerite()">
+                                🖨️ Imprimir Holerite
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="assets/script.js"></script>
+</body>
+</html>
